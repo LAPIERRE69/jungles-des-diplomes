@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La jungle des diplômes</title>
+<style>
+:root{--bg:#f4f1e6;--card:#fff;--tx:#1d2a1f;--g:#1f6b3a;--gl:#dff0e2;--ok:#0a6b2d;--ko:#a3261f;--ln:#b9b49c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14201a;--card:#1e2e24;--tx:#f2f4ee;--g:#6fd08c;--gl:#25402e;--ok:#7be0a0;--ko:#ff9b92;--ln:#4c6355}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:14px}
+h1,h2{margin:.3em 0}h1{font-size:1.6rem}h2{font-size:1.25rem}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--g);border-radius:12px;min-height:52px;padding:10px 14px;width:100%;margin:6px 0;text-align:left;cursor:pointer}
+button.p{background:var(--g);color:var(--bg);font-weight:700;text-align:center}
+button.ok{border-color:var(--ok);background:var(--gl)}button.ko{border-color:var(--ko);border-style:dashed}
+.av{display:flex;gap:6px}.av button{text-align:center;font-size:1.8rem;padding:4px}
+.av button.sel,.g button.sel{background:var(--gl);outline:3px solid var(--g)}
+.bar{height:14px;border:2px solid var(--g);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.top button{width:auto;min-height:48px;margin:0}
+.fb{background:var(--gl);border-radius:10px;padding:10px;margin:8px 0}
+.tip{border-left:6px solid var(--g);padding-left:10px;font-size:.95rem}
+small{font-size:.9rem}a{color:var(--g)}
+</style></head><body><main id="app"></main>
+<script>
+const AV=["🧭","🦜","🐯","🦎"],GOALS=["Vie active","BTS","BUT","École privée post-bac","Métiers du sport (diplôme d’État, STAPS)"];
+const L4="Niveau 4 (bac)",L5="Niveau 5 (bac+2)",L6="Niveau 6 (bac+3)",L7="Niveau 7 (bac+5)";
+const Z=[
+{n:"Le Camp de base",i:"⛺",t:"Diplôme, titre, certification : trois mots, trois réalités. Un diplôme national (BTS, licence…) est délivré au nom de l’État. Le RNCP est la liste officielle des certifications.",q:[
+["Un BTS ou une licence sont des diplômes nationaux. Qui les délivre ?",["Le ministère du Travail","L’Éducation nationale ou l’Enseignement supérieur, au nom de l’État","France compétences, qui gère le RNCP"],1,"Un diplôme national est délivré au nom de l’État. France compétences enregistre les certifications, elle ne les délivre pas.","Pense à « national »."],
+["Le RNCP, c’est quoi ?",["Un label de qualité pour les organismes de formation","Une liste d’écoles agréées par l’État","Un répertoire des certifications et de leur niveau, géré par France compétences"],2,"Une formation enregistrée au RNCP a un niveau reconnu. Tu peux la chercher sur francecompetences.fr.","C’est un répertoire."],
+["Une école te remet un « diplôme maison » non enregistré au RNCP. C’est :",["Un diplôme d’établissement, créé par l’école, sans niveau officiel","Un titre professionnel, qui a un niveau","Un diplôme national, valable partout"],0,"Ça peut être utile, mais ça n’ouvre pas les mêmes portes. Vérifie toujours.","Qui l’a créé ?"]]},
+{n:"La Rivière des niveaux",i:"🌊",t:"Les certifications sont classées de 1 à 8. Le bac, c’est le niveau 4. Après le bac, tu navigues entre les niveaux 5, 6 et 7.",q:[
+["Un BTS (ex. Management commercial opérationnel) est de…",[L4,L5,L6,L7],1,"BTS = bac+2 = niveau 5.","Deux ans après le bac."],
+["Un BUT (ex. Gestion des entreprises et des administrations) est de…",[L4,L5,L6,L7],2,"BUT et licence (dont licence pro) = niveau 6.","Trois ans après le bac."],
+["Un master est de…",[L5,L6,L7,"Niveau 8 (doctorat)"],2,"Master = bac+5 = niveau 7. Le doctorat est le niveau 8.","Cinq ans après le bac."]]},
+{n:"Le Pont de l’État",i:"🌉",t:"Qui délivre quoi ? Chaque certificateur a son rôle : ministères, branches professionnelles, organismes privés.",q:[
+["Le BPJEPS (niveau 4) est un diplôme d’État du sport. Qui le délivre ?",["Le ministère de l’Éducation nationale","Le ministère chargé des Sports","Une fédération sportive"],1,"Le BPJEPS dépend du ministère chargé des Sports. Il est de niveau 4, comme le bac.","Ce n’est pas l’Éducation nationale."],
+["Le BUT GEA est délivré par…",["Une branche professionnelle","Un lycée, comme pour le BTS","Une université, au sein d’un IUT"],2,"Le BUT se prépare en IUT, au sein d’une université.","Où trouve-t-on des IUT ?"],
+["Un CQP (certificat de qualification professionnelle) est créé et délivré par…",["Une branche professionnelle, comme l’hôtellerie-restauration","Le ministère du Travail","L’Éducation nationale"],0,"Les CQP répondent aux besoins d’un secteur. Certains sont enregistrés au RNCP ou au RS : vérifie.","Branche = secteur d’activité."]]},
+{n:"Le Marais des faux amis",i:"🐊",t:"Des mots qui sonnent bien mais ne disent pas tout. Les écoles ci-dessous sont inventées.",q:[
+["Pub : « École Horizon Business : diplôme reconnu, bac+3 garanti ! » Quel est le piège ?",["« Bac+3 » veut forcément dire niveau 6, donc tout va bien","« Reconnu » ne dit pas par qui : il faut vérifier le certificateur et le niveau","Le piège est « École » : seules les universités délivrent des diplômes"],1,"« Bac+3 » dit la durée, pas le niveau. Demande : quel certificateur ? Quel niveau au RNCP ? Quelle date de fin ?","Qui reconnaît ?"],
+["Pub : « Hôtel Academy : formation certifiée Qualiopi ! » Qualiopi garantit…",["Que le titre est enregistré au RNCP","Que le titre est de niveau 6","Que l’organisme de formation respecte un référentiel qualité"],2,"Qualiopi concerne l’organisme. Le niveau du titre se lit dans la fiche RNCP.","Qualiopi ≠ diplôme."],
+["Pub : « Bachelor Business School : 3 ans, 100 % pro ! » Que fais-tu ?",["Je cherche la fiche RNCP : niveau, certificateur, dates","Je lis les avis en ligne et je regarde les photos du campus","Je m’inscris vite : « Bachelor » veut dire licence"],0,"« Bachelor » est souvent un nom d’école. Seule la fiche officielle dit le niveau.","Cherche la source officielle."]]},
+{n:"Le Temple des équivalences",i:"🏛️",t:"Même niveau ne veut pas dire équivalent. Ce n’est pas automatique : tout dépend de la formation d’accueil et de ton dossier.",q:[
+["Un titre RNCP niveau 6 et une licence ont le même niveau. Peut-on entrer en master avec les deux ?",["Pas automatiquement : le master étudie ton dossier et ses conditions d’admission","Oui : même niveau, donc admission de droit","Non : un titre RNCP ne permet jamais de poursuivre en master"],0,"Même niveau ne veut pas dire admission garantie. Vérifie les conditions du master visé (monmaster.gouv.fr).","Niveau ≠ droit d’entrée."],
+["Après un BTS vente, peux-tu candidater en BUT ou en licence pro ?",["Oui, de droit : le BTS ouvre automatiquement l’accès","Oui, sur dossier : possible, sans être automatique","Non : après un BTS, on ne peut plus poursuivre d’études"],1,"Les passerelles existent, mais l’admission dépend de la formation et des places.","Possible ≠ garanti."],
+["Tu as un BTS de niveau 5. Un ami a un titre RNCP de niveau 5 délivré par une école privée. Que peut-on dire ?",["Même niveau, donc mêmes poursuites d’études garanties","Le titre privé est toujours de niveau inférieur","Même niveau, mais pas forcément les mêmes poursuites d’études"],2,"Même niveau ne veut pas dire équivalence : renseigne-toi sur les poursuites d’études réelles.","Niveau ≠ équivalence."]]},
+{n:"La Tour de contrôle",i:"🗼",t:"Pour vérifier une formation, 4 étapes : 1) la fiche RNCP, 2) la date de fin d’enregistrement, 3) le certificateur, 4) les débouchés.",q:[
+["Premier réflexe avant de t’inscrire ?",["Faire confiance à la brochure de l’école","Chercher la fiche RNCP sur francecompetences.fr","Comparer d’abord les frais de scolarité"],1,"La fiche donne le niveau, le certificateur et les dates.","Source officielle."],
+["Pourquoi regarder la date de fin d’enregistrement ?",["Pour vérifier que l’enregistrement couvre bien ta promotion","Pour connaître l’ancienneté de l’école","Pour savoir si les frais vont augmenter"],0,"Un enregistrement a une durée limitée. Vérifie qu’il couvre ta promotion.","Une date limite existe."],
+["Le « certificateur » sur la fiche, c’est…",["Le directeur qui signe ton diplôme","L’organisme de formation qui t’accueille, toujours","L’organisme qui délivre la certification, parfois différent de l’école"],2,"Parfois l’école enseigne, et un autre organisme certifie. Les deux comptent.","Qui délivre ?"]]}];
+const S={av:0,goal:0,pts:0,done:{},ad:false,m:document.getElementById("app")};
+const $=h=>S.m.innerHTML=h;
+function bar(){const d=Object.keys(S.done).length;return `<div class="top"><span>${AV[S.av]} ⭐ ${S.pts} pts</span></div><div class="bar" role="progressbar" aria-valuenow="${d}" aria-valuemax="6"><i style="width:${d/6*100}%"></i></div><small>${d}/6 zones</small>`}
+function start(){S.m.innerHTML=`<h1>🌴 La jungle des diplômes</h1><p>Tu es un explorateur. Ta mission : trouver ton chemin dans le jargon de l’orientation après le bac pro. 25 minutes, 6 zones, à jouer dans l’ordre que tu veux.</p><h2>Ton avatar</h2><div class="av g">${AV.map((a,i)=>`<button class="${i==S.av?"sel":""}" onclick="S.av=${i};start()" aria-label="Avatar ${i+1}">${a}</button>`).join("")}</div><h2>Ton objectif de voyage</h2><div class="g">${GOALS.map((g,i)=>`<button class="${i==S.goal?"sel":""}" onclick="S.goal=${i};start()">${i==S.goal?"✅ ":""}${g}</button>`).join("")}</div><button class="p" onclick="home()">C’est parti !</button><small>Aucune donnée n’est enregistrée.</small>`}
+function home(){$(`${bar()}<h2>La carte de la jungle</h2>${Z.map((z,i)=>`<button onclick="zone(${i},0)">${z.i} ${z.n} ${S.done[i]!=null?"✅ "+S.done[i]+"/3":""}</button>`).join("")}${Object.keys(S.done).length==6?'<button class="p" onclick="carnet()">📒 Ouvrir mon carnet</button>':""}`)}
+function zone(zi,qi,sc){sc=sc||0;const z=Z[zi];if(qi>=3){S.done[zi]=sc;return home()}
+const q=z.q[qi];$(`${bar()}<h2>${z.i} ${z.n}</h2>${qi==0?`<div class="card">${z.t}</div>`:""}<div class="card"><b>Question ${qi+1}/3</b><br>${q[0]}</div>${q[1].map((o,i)=>`<button id="b${i}" onclick="rep(${zi},${qi},${i},${sc})">${o}</button>`).join("")}<div id="fb"></div>`)}
+function rep(zi,qi,i,sc){const q=Z[zi].q[qi],ok=i==q[2];if(ok){S.pts+=10;sc++}
+q[1].forEach((_,j)=>{const b=document.getElementById("b"+j);b.disabled=true;if(j==q[2])b.className="ok";else if(j==i)b.className="ko"});
+document.getElementById("fb").innerHTML=`<div class="fb">${ok?"✅ Bravo ! ":"❌ Pas tout à fait. "}${q[3]}</div><button class="p" onclick="zone(${zi},${qi+1},${sc})">Suite →</button>`}
+function carnet(){const b=S.pts>=150?"🧭 Boussole d’or":S.pts>=100?"🥈 Boussole d’argent":"🥉 Boussole de bronze";
+const adv=["Pour entrer dans la vie active, regarde les CQP de ta branche et vérifie s’ils sont enregistrés (RNCP ou RS).","Pour un BTS, compare les spécialités et les conditions d’admission sur Parcoursup et l’Onisep.","Pour un BUT, regarde les spécialités en IUT et les conditions d’admission sur Parcoursup.","Pour une école privée, applique les 4 étapes de la tour de contrôle avant de payer quoi que ce soit.","Pour le sport, regarde les diplômes d’État sur sports.gouv.fr et la licence STAPS sur Parcoursup."][S.goal];
+$(`${bar()}<h1>📒 Carnet de l’explorateur</h1><div class="card"><b>${b}</b> : ${S.pts} points. Ton objectif : ${GOALS[S.goal]}.<br>${adv}</div><div class="card"><b>Avant de m’inscrire post-bac</b><br>☐ Je trouve la fiche RNCP<br>☐ Je lis le niveau (5, 6 ou 7)<br>☐ Je note le certificateur<br>☐ Je vérifie la date de fin d’enregistrement<br>☐ Je regarde les poursuites d’études réelles<br>☐ Je compare le coût et les aides</div><div class="card"><b>Pour aller plus loin</b><br><a href="https://www.francecompetences.fr">francecompetences.fr</a> (RNCP et RS)<br><a href="https://www.onisep.fr">onisep.fr</a><br><a href="https://www.parcoursup.gouv.fr">parcoursup.gouv.fr</a><br><a href="https://www.monmaster.gouv.fr">monmaster.gouv.fr</a><br><a href="https://www.sports.gouv.fr">sports.gouv.fr</a></div><button onclick="home()">← Retour à la carte</button>`)}
+start();
+</script></body></html>
